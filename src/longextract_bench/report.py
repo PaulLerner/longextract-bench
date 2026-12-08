@@ -28,11 +28,11 @@ def _quantile(values: list[float], frac: float) -> float:
     return s[min(len(s) - 1, int(len(s) * frac))]
 
 
-def aggregate(docs: dict) -> dict:
+def aggregate(docs: dict, providers: tuple[str, ...] = PROVIDERS) -> dict:
     """Per-provider aggregate over a scores.json `docs` map."""
     n_docs = len(docs)
     out: dict[str, dict] = {}
-    for prov in PROVIDERS:
+    for prov in providers:
         states: Counter = Counter()
         fail_reasons: Counter = Counter()
         P = R = L = 0.0

@@ -31,6 +31,16 @@ from .classify import classify
 from .providers import PROVIDERS
 
 
+def grade_metrics(prediction: dict, ground_truth: dict, schema: dict) -> dict[str, float]:
+    """Return the document metrics at the precision used in scores.json."""
+    grade = G.grade(prediction, ground_truth, schema)
+    return {
+        "prec": round(grade["precision"], 6),
+        "rec": round(grade["recall"], 6),
+        "leaf": round(grade["leaf_accuracy"], 4),
+    }
+
+
 def score_run(
     run_dir: Path,
     *,
@@ -105,10 +115,7 @@ def score_run(
                     rec["state"] = "failure"
                     rec["reason"] = "load-none"
                 else:
-                    g = G.grade(pred, gt, schema)
-                    rec["prec"] = round(g["precision"], 6)
-                    rec["rec"] = round(g["recall"], 6)
-                    rec["leaf"] = round(g["leaf_accuracy"], 4)
+                    rec.update(grade_metrics(pred, gt, schema))
                     n_graded += 1
             entry["providers"][prov] = rec
         flush()

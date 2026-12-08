@@ -32,6 +32,7 @@ providers = [
     "extend-ai>=1.12",
 ]
 dotenv = ["python-dotenv>=1.0"]
+hf = ["pyarrow>=14"]
 
 [project.urls]
 Homepage = "https://github.com/micro1-research/longextract-bench"
@@ -41,6 +42,7 @@ Repository = "https://github.com/micro1-research/longextract-bench"
 lxbench-run = "longextract_bench.cli:run_main"
 lxbench-grade = "longextract_bench.cli:grade_main"
 lxbench-report = "longextract_bench.cli:report_main"
+lxbench-grade-hf = "longextract_bench.grade_hf:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/longextract_bench"]

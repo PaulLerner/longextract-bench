@@ -135,6 +135,25 @@ upstream APIs change, so run-to-run deltas are expected. Record the run date and
 resolved model IDs (the runner logs them); the *grader itself is fully deterministic* —
 the same outputs always grade to the same scores.
 
+### Scoring existing Hugging Face predictions
+
+```bash
+pip install -e ".[hf]"
+lxbench-grade-hf NM-dev/LongExtractBench-normalized_NuExtract4-PRO-27B-FP8 \
+  --output runs/nuextract4-pro-27b-fp8/hf-scores.json
+```
+
+The command reads Parquet shards at `data/<split>-*.parquet` (default split
+`train`). Each row needs a `uuid` matching a benchmark document folder and a
+`prediction` containing a JSON-encoded extraction or null. Missing, empty,
+or invalid predictions count as failed documents. Use `hf auth login` for a
+private dataset, and pass `--split` to select another split.
+
+The command downloads the benchmark schemas and answer keys, prints completion
+and accuracy metrics, and optionally writes the per-document scores and resolved
+dataset revisions to JSON. Use `--revision` and `--benchmark-revision` to pin
+the inputs.
+
 ## Metrics
 
 Each (document, system) run is exactly one of two states:

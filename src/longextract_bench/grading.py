@@ -50,6 +50,7 @@ import json
 import re
 import unicodedata
 from collections import Counter
+from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
@@ -380,9 +381,12 @@ def grade(
         g: list[dict[str, Json]] = [
             r for r in (gt.get(arr, []) or []) if isinstance(r, dict)
         ]
-        p: list[dict[str, Json]] = [
-            r for r in (pred.get(arr, []) or []) if isinstance(r, dict)
-        ]
+        predicted_array = pred.get(arr)
+        p = (
+            [row for row in predicted_array if isinstance(row, dict)]
+            if isinstance(predicted_array, Iterable)
+            else []
+        )
         gt_rows += len(g)
         pred_rows += len(p)
         if not g and not p:
